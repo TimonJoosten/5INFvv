@@ -37,7 +37,11 @@ while True:  # blijft vragen wat je wilt kopen tot je stop zegt
     else:
          print("Dit product hebben we niet.")
 
-print(winkelmandje)
+print(f"Winkelmandje: {winkelmandje}")
+
+btw_6 = 0
+btw_21 = 0
+totaal_exclusief = 0
 
 for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
     aantal = winkelmandje[product]  # aantal gekochte producten 
@@ -52,9 +56,10 @@ for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
     else:
         btw_21 += exclusief_btw * btw
 
+    print("---------------------------------")
     print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") #wat op het kassaticket komt
 
-    inclusief_btw = exclusief_btw + btw_6 + btw_21
+inclusief_btw = exclusief_btw + btw_6 + btw_21
 
 print("---------------------------------") #kassaticket
 print(f"Totaal exclusief btw: €{exclusief_btw:.2f}")
