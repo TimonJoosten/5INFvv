@@ -6,17 +6,60 @@ producten = {
     "rekenmachine": {"prijs": 14.90, "btw": 0.21, "voorraad": 5},
 }
 
+
+
+# Haal de waarden op en sla ze op in losse variabelen
+#prijs = producten[keuze]["prijs"]
+#btw = producten[keuze]["btw"]
+#voorraad = producten[keuze]["voorraad"]
+
+
+#print(f"Product: {gekozen_product} | Prijs: €{prijs} | BTW: {btw*100}% | Voorraad: {voorraad}")
+
 winkelmandje = {}
 while True:  # blijft vragen wat je wilt kopen tot je stop zegt
-    for product in producten:
-        keuze = input("Welk product wil je kopen? (typ stop om te stoppen): ").lower() # wat je koopt
-
-        if keuze == "stop":
+    keuze = input("Welk product wil je kopen? (typ stop om te stoppen): ").lower() # wat je koopt
+    if keuze == "stop":
             break
-        if keuze in producten:
-            aantal = int(input("Hoeveel wil je kopen? "))
-            winkelmandje.append(keuze)
+    if keuze in producten:
+        aantal = int(input(f"Hoeveel '{keuze}' wil je kopen? "))
+        if aantal <= 0:
+            print("Er is een fout opgetreden")
+        elif aantal > producten[keuze]["voorraad"]:
+            print(f"Fout: er zijn nog maar {producten[keuze]['voorraad']} op voorraad.")
+        else:  #als het aantal groter is dan 0 en er voldoende voorraad is
+            producten[keuze]["voorraad"] -= aantal  #doet het gekochte aantal af van de voorraad
 
-            if aantal <= 0:
-                print("Er is een fout opgetreden")
+            if keuze in winkelmandje:  # als het product al in het winkelmandje zit
+                winkelmandje[keuze] += aantal  # telt het nieuwe aantal op bij het bestaande aantal
+            else:  # als het product nog niet in het winkelmandje zit
+                winkelmandje[keuze] = aantal  # voegt het product met het gekozen aantal toe aan het winkelmandje
+    else:
+         print("Dit product hebben we niet.")
 
+print(winkelmandje)
+
+for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
+    aantal = winkelmandje[product]  # aantal gekochte producten 
+    prijs = producten[product]["prijs"]  # prijs per stuk 
+    btw = producten[product]["btw"]  # btw-percentage
+
+    exclusief_btw = aantal * prijs #berekent bedrag van product zonder de btw
+    
+    if btw == 0.06:  # Controleert of het product 6% btw heeft
+        btw_6 += exclusief_btw * btw  # Berekent en telt de btw van 6% op
+
+    else:
+        btw_21 += exclusief_btw * btw
+
+    print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") #wat op het kassaticket komt
+
+    inclusief_btw = exclusief_btw + btw_6 + btw_21
+
+print("---------------------------------") #kassaticket
+print(f"Totaal exclusief btw: €{exclusief_btw:.2f}")
+print(f"BTW 6%: €{btw_6:.2f}")
+print(f"BTW 21%: €{btw_21:.2f}")
+print("---------------------------------")
+print(f"TOTAAL INCLUSIEF BTW: €{inclusief_btw:.2f}")
+print("=================================")
