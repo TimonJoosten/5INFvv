@@ -15,8 +15,12 @@ producten = {
 
 
 #print(f"Product: {gekozen_product} | Prijs: €{prijs} | BTW: {btw*100}% | Voorraad: {voorraad}")
+def controleer_voorraad(product, producten):
+        if producten[product]["voorraad"] <= 5:
+            print(f"Let op, van de stock van {product} zijn er nog maar {producten[product]['voorraad']} stuks over.")
 
 winkelmandje = {}
+
 while True:  # blijft vragen wat je wilt kopen tot je stop zegt
     keuze = input("Welk product wil je kopen? (typ stop om te stoppen): ").lower() # wat je koopt
     if keuze == "stop":
@@ -35,7 +39,8 @@ while True:  # blijft vragen wat je wilt kopen tot je stop zegt
             else:  # als het product nog niet in het winkelmandje zit
                 winkelmandje[keuze] = aantal  # voegt het product met het gekozen aantal toe aan het winkelmandje
     else:
-         print("Dit product hebben we niet.")
+        print("Dit product hebben we niet.")
+
 
 print(f"Winkelmandje: {winkelmandje}")
 
@@ -50,21 +55,28 @@ for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
 
     exclusief_btw = aantal * prijs #berekent bedrag van product zonder de btw
     
+    if exclusief_btw >= 25: # als het bedrag hoger is dan 25 dan doet het 10% van het bedrag er af
+            exclusief_btw = exclusief_btw * 0.9
+            print("Korting 10%")
+    
+    totaal_exclusief += exclusief_btw # tel het subtotaal van dit product op bij het totaal exclusief btw
+    
     if btw == 0.06:  # Controleert of het product 6% btw heeft
         btw_6 += exclusief_btw * btw  # Berekent en telt de btw van 6% op
 
     else:
         btw_21 += exclusief_btw * btw
-
-    print("---------------------------------")
+    
     print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") #wat op het kassaticket komt
 
-inclusief_btw = exclusief_btw + btw_6 + btw_21
+inclusief_btw = totaal_exclusief + btw_6 + btw_21
 
 print("---------------------------------") #kassaticket
-print(f"Totaal exclusief btw: €{exclusief_btw:.2f}")
+print(f"Totaal exclusief btw: €{totaal_exclusief:.2f}")
 print(f"BTW 6%: €{btw_6:.2f}")
 print(f"BTW 21%: €{btw_21:.2f}")
 print("---------------------------------")
 print(f"TOTAAL INCLUSIEF BTW: €{inclusief_btw:.2f}")
 print("=================================")
+
+controleer_voorraad(product, producten)

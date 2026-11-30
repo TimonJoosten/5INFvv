@@ -1,3 +1,80 @@
+30/11 prompt: hoe maak ik hier een definitie van: if producten[product]["voorraad"] <= 5:
+            print(f" Let op, van de stock van {product} zijn er nog maar {producten[product]["voorraad"]} stuks over")
+
+
+Als je deze controle wilt hergebruiken in je code of netjes wilt opnemen, kun je er een **functie** van maken in Python. Een functie is een stukje herbruikbare code dat je een naam geeft.
+
+Hier is hoe je er een definitie (`def`) van maakt:
+
+```python
+def controleer_voorraad(product, producten):
+    """Controleert of de voorraad van een product onder of gelijk is aan 5."""
+    if producten[product]["voorraad"] <= 5:
+        print(f"Let op, van de stock van {product} zijn er nog maar {producten[product]['voorraad']} stuks over")
+
+```
+
+### Zo gebruik je deze functie in je programma:
+
+Je roept de functie ergens na je berekeningen (bijvoorbeeld in een `for`-lus langs je winkelmandje of producten) op deze manier aan:
+
+```python
+for product in winkelmandje:
+    # ... jouw berekeningen ...
+    
+    # Roep hier de functie aan
+    controleer_voorraad(product, producten)
+
+```
+
+> **Tip over aanhalingstekens:** In je originele regel gebruik je dubbele aanhalingstekens binnen een f-string (`{producten[product]["voorraad"]}`). Omdat de f-string zelf ook al dubbele aanhalingstekens gebruikt (`f"..."`), kan dit in sommige Python-versies voor een foutmelding zorgen. Het is veiliger om **enkele aanhalingstekens** `['voorraad']` te gebruiken, zoals in het voorbeeld hierboven.
+
+30/11 prompt: hoe bewerk ik de voorraad met het aantal dat er gekocht is te verminderen van de voorraad producten = {
+    "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
+    "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
+    "schrift":      {"prijs": 1.65,  "btw": 0.21, "voorraad": 40},
+    "balpen":       {"prijs": 0.95,  "btw": 0.21, "voorraad": 100},
+    "rekenmachine": {"prijs": 14.90, "btw": 0.21, "voorraad": 5},
+}     (ik hou een logboek bij, geef een tekst die ik in mijn logboek kan zetten)
+
+antwoord: Om de voorraad in een geneste dictionary (een dictionary binnen een dictionary) in Python te verminderen, gebruik je eerst de sleutel van het product en daarna de sleutel `"voorraad"`.
+
+### Voorbeeld in Python
+
+```python
+producten = {
+    "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
+    "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
+    "schrift":      {"prijs": 1.65,  "btw": 0.21, "voorraad": 40},
+    "balpen":       {"prijs": 0.95,  "btw": 0.21, "voorraad": 100},
+    "rekenmachine": {"prijs": 14.90, "btw": 0.21, "voorraad": 5},
+}
+
+gekocht_product = "broodje"
+aantal = 3
+
+# Controleer of er genoeg voorraad is en pas deze aan
+if producten[gekocht_product]["voorraad"] >= aantal:
+    producten[gekocht_product]["voorraad"] -= aantal
+    print(f"Nieuwe voorraad {gekocht_product}: {producten[gekocht_product]['voorraad']}")
+else:
+    print("Niet genoeg voorraad!")
+
+```
+
+**Hoe dit werkt:**
+
+* `producten[gekocht_product]` haalt de gegevens van het specifieke product op (bijvoorbeeld `"broodje"`).
+* `["voorraad"]` pakt specifiek het getal achter de voorraad.
+* `-= aantal` trekt het gekochte aantal direct van de huidige voorraad af en slaat het nieuwe getal op.
+
+---
+
+### Tekst voor in je logboek
+
+> **Update voorraadbeheer:**
+> Ik heb de code aangepast zodat de voorraad automatisch wordt bijgewerkt na een aankoop. Omdat de producten zijn opgeslagen in een geneste dictionary, spreek ik de voorraad aan via twee sleutels achter elkaar: `producten[product]["voorraad"]`. Met de operator `-=` trek ik het gekochte aantal direct af van de bestaande voorraad. Daarnaast heb ik een `if`-controle toegevoegd om te voorkomen dat de voorraad onder nul kan zakken als een klant meer probeert te kopen dan er beschikbaar is.
+
 27/11 prompt: Een kassaticket tonen: elke lijn met aantal, prijs en subtotaal, daarna totaal exclusief btw, btw per tarief (6 % en 21 %) en totaal inclusief btw. met deze code producten = {
     "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
     "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
