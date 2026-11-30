@@ -83,15 +83,15 @@ print("=================================")
 for product in winkelmandje:
     controleer_voorraad(product, producten) #alle producten aanroepen met minder of gelijk als 5 stuks op voorraad
 
-extra_product = input("Wil je een extra product toevoegen: ").lower()
 
 while True:
+    extra_product = input("Wil je een extra product toevoegen (ja/nee): ").lower()
     if extra_product == "ja":
-        welk_product = input("Welk product zou je willen toevoegen (ja/nee): ").lower()
+        welk_product = input("Welk product zou je willen toevoegen: ").lower()
         if welk_product in producten:
             print("Dit product staat al in het systeem.")
         else:
-            prijs = input("Aan welke prijs per stuk zou je dit willen verkopen: ").lower()
+            prijs = input("Aan welke prijs per stuk zou je dit willen verkopen: ")
             btw = input("Welk btw-tarief heeft dit product: ")
             voorraad = input("Welke voorraad is hier van ingeslaan: ")
             producten[welk_product]= {
@@ -99,7 +99,7 @@ while True:
             "btw": btw, 
             "voorraad": voorraad
             }
-            print(producten)
+            print(f"Dit is de nieuwe productenlijst: {producten}")
     else:
         print("Geen probleem, fijne dag verder.")
         break
