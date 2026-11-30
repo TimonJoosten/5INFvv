@@ -1,3 +1,215 @@
+30/11 prompt:
+producten["appel"] = {"prijs": 0.50, "btw": 0.06, "voorraad": 60} hoe doe je dit met variabelen bij prijs btw en voorraad
+
+Als je de waarden (prijs, btw en voorraad) eerst in losse variabelen wilt opslaan en die vervolgens wilt gebruiken om het product toe te voegen, dan doe je dat op de volgende manier:
+
+```python
+# 1. Sla de gegevens op in variabelen
+nieuwe_naam = "appel"
+nieuwe_prijs = 0.50
+nieuwe_btw = 0.06
+nieuwe_voorraad = 60
+
+# 2. Voeg ze toe aan de dictionary met behulp van de variabelen
+producten[nieuwe_naam] = {
+    "prijs": nieuwe_prijs, 
+    "btw": nieuwe_btw, 
+    "voorraad": nieuwe_voorraad
+}
+
+```
+
+### Handige variant met `input()` (via het toetsenbord)
+
+Als je wilt dat de gebruiker zelf via het scherm de gegevens invult en dat die direct in variabelen worden opgeslagen om aan de dictionary toe te voegen, ziet de code er zo uit:
+
+```python
+# Vraag gegevens op aan de gebruiker
+naam = input("Naam van het nieuwe product: ").lower()
+prijs = float(input("Wat is de prijs? (bijv. 1.50): "))
+btw = float(input("Wat is het btw-percentage als decimaal? (bijv. 0.06 of 0.21): "))
+voorraad = int(input("Hoeveel is de voorraad?: "))
+
+# Voeg het toe aan de producten-dictionary
+producten[naam] = {
+    "prijs": prijs,
+    "btw": btw,
+    "voorraad": voorraad
+}
+
+print(f"Product '{naam}' is succesvol toegevoegd!")
+
+```
+
+*Let op: we gebruiken `float()` voor prijzen (zodat je getallen achter de komma kunt gebruiken) en `int()` voor de voorraad (omdat voorraad altijd hele getallen zijn).*
+
+30/11 prompt: hoe zorg ik ervoor dat de melding dat er minder dan 5 op voorraad zijn allemaal onder elkaar komt en niet binnen het kassaticket valt
+
+Zet een aparte `for`-lus onderaan het script (na het printen van het volledige kassaticket) die nog een keer door het `winkelmandje` loopt om de voorraad te controleren.
+
+In je vorige stap stond de controle *binnen* de lus die de regels van het kassaticket print, waardoor de meldingen tussen de producten door verschenen. Door de controle in een eigen lus na de `=================` te plaatsen, blijven het kassaticket en de voorraadmeldingen netjes gescheiden.
+
+```python
+inclusief_btw = totaal_exclusief + btw_6 + btw_21
+
+print("---------------------------------") # kassaticket
+print(f"Totaal exclusief btw: €{totaal_exclusief:.2f}")
+print(f"BTW 6%: €{btw_6:.2f}")
+print(f"BTW 21%: €{btw_21:.2f}")
+print("---------------------------------")
+print(f"TOTAAL INCLUSIEF BTW: €{inclusief_btw:.2f}")
+print("=================================")
+
+# Aparte lus onderaan zodat alle meldingen netjes onder het ticket verschijnen
+for product in winkelmandje:
+    controleer_voorraad(product, producten)
+
+```
+
+**Wil je alle producten uit je winkel gecontroleerd hebben (dus ook degene die niet gekocht zijn)?**
+Vervang in die laatste lus `winkelmandje` dan door `producten`:
+
+```python
+for product in producten:
+    controleer_voorraad(product, producten)
+
+```
+
+30/11 prompt: hoe zorg ik ervoor dat met deze code dat er bij alle producten waarvan er maar 5 of minder producten op voorraad zij het die melding geeft en niet maar 1 keer voor het eerste product: producten = {
+    "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
+    "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
+    "schrift":      {"prijs": 1.65,  "btw": 0.21, "voorraad": 40},
+    "balpen":       {"prijs": 0.95,  "btw": 0.21, "voorraad": 100},
+    "rekenmachine": {"prijs": 14.90, "btw": 0.21, "voorraad": 5},
+}
+
+
+# Haal de waarden op en sla ze op in losse variabelen
+#prijs = producten[keuze]["prijs"]
+#btw = producten[keuze]["btw"]
+#voorraad = producten[keuze]["voorraad"]
+
+
+#print(f"Product: {gekozen_product} | Prijs: €{prijs} | BTW: {btw*100}% | Voorraad: {voorraad}")
+def controleer_voorraad(product, producten):
+        if producten[product]["voorraad"] <= 5:
+            print(f"Let op, van de stock van {product} zijn er nog maar {producten[product]['voorraad']} stuks over.")
+
+winkelmandje = {}
+
+while True:  # blijft vragen wat je wilt kopen tot je stop zegt
+    keuze = input("Welk product wil je kopen? (typ stop om te stoppen): ").lower() # wat je koopt
+    if keuze == "stop":
+            break
+    if keuze in producten:
+        aantal = int(input(f"Hoeveel '{keuze}' wil je kopen? "))
+        if aantal <= 0:
+            print("Er is een fout opgetreden")
+        elif aantal > producten[keuze]["voorraad"]:
+            print(f"Fout: er zijn nog maar {producten[keuze]['voorraad']} op voorraad.")
+        else:  #als het aantal groter is dan 0 en er voldoende voorraad is
+            producten[keuze]["voorraad"] -= aantal  #doet het gekochte aantal af van de voorraad
+
+            if keuze in winkelmandje:  # als het product al in het winkelmandje zit
+                winkelmandje[keuze] += aantal  # telt het nieuwe aantal op bij het bestaande aantal
+            else:  # als het product nog niet in het winkelmandje zit
+                winkelmandje[keuze] = aantal  # voegt het product met het gekozen aantal toe aan het winkelmandje
+    else:
+        print("Dit product hebben we niet.")
+
+
+print(f"Winkelmandje: {winkelmandje}")
+
+btw_6 = 0
+btw_21 = 0
+totaal_exclusief = 0
+
+for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
+    aantal = winkelmandje[product]  # aantal gekochte producten 
+    prijs = producten[product]["prijs"]  # prijs per stuk 
+    btw = producten[product]["btw"]  # btw-percentage
+
+    exclusief_btw = aantal * prijs #berekent bedrag van product zonder de btw
+    
+    if exclusief_btw >= 25: # als het bedrag hoger is dan 25 dan doet het 10% van het bedrag er af
+            exclusief_btw = exclusief_btw * 0.9
+            print("Korting 10%")
+    
+    totaal_exclusief += exclusief_btw # tel het subtotaal van dit product op bij het totaal exclusief btw
+    
+    if btw == 0.06:  # Controleert of het product 6% btw heeft
+        btw_6 += exclusief_btw * btw  # Berekent en telt de btw van 6% op
+
+    else:
+        btw_21 += exclusief_btw * btw
+    
+    print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") #wat op het kassaticket komt
+
+inclusief_btw = totaal_exclusief + btw_6 + btw_21
+
+print("---------------------------------") #kassaticket
+print(f"Totaal exclusief btw: €{totaal_exclusief:.2f}")
+print(f"BTW 6%: €{btw_6:.2f}")
+print(f"BTW 21%: €{btw_21:.2f}")
+print("---------------------------------")
+print(f"TOTAAL INCLUSIEF BTW: €{inclusief_btw:.2f}")
+print("=================================")
+
+controleer_voorraad(product, producten)
+
+antwoord: Om ervoor te zorgen dat de melding over een lage voorraad (5 of minder stuks) **voor elk product in je winkelmandje** wordt gecontroleerd en weergegeven op het kassaticket (in plaats van alleen voor het laatste product), moet je de functie `controleer_voorraad` aanroepen binnen de `for`-lus die over het winkelmandje loopt.
+
+In je huidige code staat de aanroep `controleer_voorraad(product, producten)` helemaal onderaan, buiten de lus. Daardoor wordt de functie alleen uitgevoerd voor het *allerlaatste* product waar de lus doorheen liep.
+
+### De Oplossing
+
+Plaats de controle binnen de `for`-lus voor het winkelmandje. Zo wordt elk gekocht product gecontroleerd zodra de bon wordt geprint.
+
+Hier is de aangepaste code voor het kassaticket-gedeelte:
+
+```python
+for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
+    aantal = winkelmandje[product]  # aantal gekochte producten 
+    prijs = producten[product]["prijs"]  # prijs per stuk 
+    btw = producten[product]["btw"]  # btw-percentage
+
+    exclusief_btw = aantal * prijs # berekent bedrag van product zonder de btw
+    
+    if exclusief_btw >= 25: # als het bedrag hoger is dan 25 dan doet het 10% van het bedrag er af
+            exclusief_btw = exclusief_btw * 0.9
+            print("Korting 10%")
+    
+    totaal_exclusief += exclusief_btw # tel het subtotaal van dit product op bij het totaal exclusief btw
+    
+    if btw == 0.06:  # Controleert of het product 6% btw heeft
+        btw_6 += exclusief_btw * btw  # Berekent en telt de btw van 6% op
+    else:
+        btw_21 += exclusief_btw * btw
+    
+    print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") # wat op het kassaticket komt
+
+    # -> HIER GEPLAATST: Controleert nu elk product uit het winkelmandje op lage voorraad
+    controleer_voorraad(product, producten)
+
+inclusief_btw = totaal_exclusief + btw_6 + btw_21
+
+print("---------------------------------") # kassaticket
+print(f"Totaal exclusief btw: €{totaal_exclusief:.2f}")
+print(f"BTW 6%: €{btw_6:.2f}")
+print(f"BTW 21%: €{btw_21:.2f}")
+print("---------------------------------")
+print(f"TOTAAL INCLUSIEF BTW: €{inclusief_btw:.2f}")
+print("=================================")
+
+```
+
+### Hoe te verifiëren of dit werkt:
+
+1. Start het script en koop bijvoorbeeld een `rekenmachine` (die standaard een voorraad heeft van 5).
+2. Typ `stop` om af te rekenen.
+3. **Controle:** Je zult zien dat de melding *"Let op, van de stock van rekenmachine zijn er nog maar... stuks over"* nu direct netjes bij het kassaticket wordt getoond. Als je meerdere producten met een lage voorraad toevoegt, verschijnt de melding nu voor al die producten.
+
+
 30/11 prompt: hoe maak ik hier een definitie van: if producten[product]["voorraad"] <= 5:
             print(f" Let op, van de stock van {product} zijn er nog maar {producten[product]["voorraad"]} stuks over")
 

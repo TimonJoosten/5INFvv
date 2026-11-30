@@ -69,6 +69,7 @@ for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
     
     print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") #wat op het kassaticket komt
 
+
 inclusief_btw = totaal_exclusief + btw_6 + btw_21
 
 print("---------------------------------") #kassaticket
@@ -79,4 +80,29 @@ print("---------------------------------")
 print(f"TOTAAL INCLUSIEF BTW: €{inclusief_btw:.2f}")
 print("=================================")
 
-controleer_voorraad(product, producten)
+for product in winkelmandje:
+    controleer_voorraad(product, producten) #alle producten aanroepen met minder of gelijk als 5 stuks op voorraad
+
+extra_product = input("Wil je een extra product toevoegen: ").lower()
+
+while True:
+    if extra_product == "ja":
+        welk_product = input("Welk product zou je willen toevoegen (ja/nee): ").lower()
+        if welk_product in producten:
+            print("Dit product staat al in het systeem.")
+        else:
+            prijs = input("Aan welke prijs per stuk zou je dit willen verkopen: ").lower()
+            btw = input("Welk btw-tarief heeft dit product: ")
+            voorraad = input("Welke voorraad is hier van ingeslaan: ")
+            producten[welk_product]= {
+            "prijs": prijs, 
+            "btw": btw, 
+            "voorraad": voorraad
+            }
+            print(producten)
+    else:
+        print("Geen probleem, fijne dag verder.")
+        break
+
+
+
