@@ -85,8 +85,12 @@ for product in winkelmandje:
 
 
 while True:
-    extra_product = input("Wil je een extra product toevoegen (ja/nee): ").lower()
-    if extra_product == "ja":
+    print("Optie 1: Voeg een extra product toe")
+    print("Optie 2: pas een product aan")
+    print("Optie 3: afsluiten")
+    
+    optie = input("Welke optie wil je (1/2/3): ")
+    if optie == "1":
         welk_product = input("Welk product zou je willen toevoegen: ").lower()
         if welk_product in producten:
             print("Dit product staat al in het systeem.")
@@ -100,6 +104,11 @@ while True:
             "voorraad": voorraad
             }
             print(f"Dit is de nieuwe productenlijst: {producten}")
+    if optie == "2":
+         aanpassing = input("Welk product wil je aanpassen: ").lower()
+         if aanpassing in producten:
+            wat = input("Wat wil je aanpassen (prijs, btw, voorraad): ").lower()
+
     else:
         print("Geen probleem, fijne dag verder.")
         break
