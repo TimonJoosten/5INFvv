@@ -1,7 +1,184 @@
+2/12 prompt: wat is er hier mis: wachtwoord = input("Geef het wachtwoord in om in het systeem van de winkel te komen.")
+
+if wachtwoord == "AnderlechtisbeterdanGenk":
+    while True:
+        print("Optie 1: Voeg een extra product toe")
+        print("Optie 2: pas een product aan")
+        print("Optie 3: afsluiten")
+        mogelijke_btwtarieven = [0.06, 0.21]
+        optie = input("Welke optie wil je (1/2/3): ")
+        if optie == "1":
+            welk_product = input("Welk product zou je willen toevoegen: ").lower()
+            if welk_product in producten:
+                print("Dit product staat al in het systeem.")
+            else:
+                prijs = input("Aan welke prijs per stuk zou je dit willen verkopen: ")
+                btw = input("Welk btw-tarief heeft dit product: ")
+                voorraad = input("Welke voorraad is hier van ingeslaan: ")
+                producten[welk_product]= {
+                "prijs": prijs, 
+                "btw": btw, 
+                "voorraad": voorraad
+                }
+                print(f"Dit is de nieuwe productenlijst: {producten}")
+        if optie == "2":
+            aanpassing = input("Welk product wil je aanpassen: ").lower()
+            if aanpassing in producten:
+                wat = input("Wat wil je aanpassen (prijs, btw, voorraad): ").lower()
+                if wat == "prijs":
+                    nieuwe_prijs = input(f"Wat is de nieuwe prijs van {aanpassing}: ")
+                    producten[aanpassing]['prijs'] = nieuwe_prijs
+                    print(f"De prijs van {aanpassing} is aangepast naar {producten[aanpassing]['prijs']}.")
+                if wat == "btw":
+                    nieuw_btwtarief = float(input(f"Wat is het nieuwe btw-tarief van {aanpassing}: "))
+                    if nieuw_btwtarief in mogelijke_btwtarieven:
+                        producten[aanpassing]['btw'] = nieuw_btwtarief
+                        print(f"De btw van {aanpassing} is aangepast naar {producten[aanpassing]['btw']}.")
+                    else:
+                        print("Dit btw-tarief bestaat niet in België.")
+                if wat == "voorraad":
+                    nieuwe_voorraad = int(input(f"Hoeveel extra stuks van {aanpassing}: "))
+                    producten[aanpassing]['voorraad'] += nieuwe_voorraad
+                    print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]['voorraad']}.")
+                else:
+                    print("Fout opgetreden")
+            else:
+                print("Dit product hebben wij niet.")
+        elif optie == "3":
+            print("Geen probleem, fijne dag verder.")
+            break
+        else:
+            print("Er is een fout opgetreden probeer het nog eens.")
+else:
+    print("Dit is niet het juiste wachtwoord.")
+    
+
+antwoord: Hier is een kort overzicht van de resterende fouten in je code die je zo in een logboek kunt zetten:
+
+* **Fout 1 (Naamgeving / Variabele):** De variabele `producten` wordt gebruikt in de code (bijv. `if welk_product in producten:`), maar deze dictionary is nergens gedefinieerd vóórdat je hem aanspreekt.
+* **Oplossing:** Definieer de dictionary bovenaan je script, bijvoorbeeld: `producten = {}`.
+
+
+* **Fout 2 (Control flow / Inspringen `else`):** De `else` onderaan de tweede optie hoort bij de laatste `if wat == "voorraad":`, waardoor deze foutmelding ("Fout opgetreden") *altijd* verschijnt als je kiest voor "prijs" of "btw".
+* **Oplossing:** Verwijder deze verkeerde `else` of zet hem op de juiste inspring-hoogte.
+
+
+* **Fout 3 (Datatype bij toevoegen):** Bij optie 1 worden `prijs`, `btw` en `voorraad` opgeslagen als tekst (`str`) omdat ze direct uit `input()` komen, terwijl je ze bij optie 2 soms als getal (`float` of `int`) behandelt. Dit zorgt later voor problemen bij berekeningen.
+* **Oplossing:** Converteer de invoer direct naar het juiste type bij optie 1 (bijv. `float(input(...))` of `int(input(...))`).
+
+
+2/12 prompt: wat is er hier fout ( kort zodat ik dit in een logboek kan zetten met de dingen die fout zijn en hoe ze verandert moeten worden): while True:
+    print("Optie 1: Voeg een extra product toe")
+    print("Optie 2: pas een product aan")
+    print("Optie 3: afsluiten")
+    mogelijke_btwtarieven = [0.06, 0.21]
+    optie = input("Welke optie wil je (1/2/3): ")
+    if optie == "1":
+        welk_product = input("Welk product zou je willen toevoegen: ").lower()
+        if welk_product in producten:
+            print("Dit product staat al in het systeem.")
+        else:
+            prijs = input("Aan welke prijs per stuk zou je dit willen verkopen: ")
+            btw = input("Welk btw-tarief heeft dit product: ")
+            voorraad = input("Welke voorraad is hier van ingeslaan: ")
+            producten[welk_product]= {
+            "prijs": prijs, 
+            "btw": btw, 
+            "voorraad": voorraad
+            }
+            print(f"Dit is de nieuwe productenlijst: {producten}")
+    if optie == "2":
+         aanpassing = input("Welk product wil je aanpassen: ").lower()
+         if aanpassing in producten:
+            wat = input("Wat wil je aanpassen (prijs, btw, voorraad): ").lower()
+            if wat == "prijs":
+                nieuwe_prijs = input(f"Wat is de nieuwe prijs van {aanpassing}: ")
+                producten[aanpassing]["prijs"] = nieuwe_prijs
+                print(f"De prijs van {aanpassing} is aangepast naar {producten[aanpassing]["prijs"]}.")
+            if wat == "btw":
+                nieuw_btwtarief = input(f"Wat is het nieuwe btw-tarief van {aanpassing}: ")
+                if nieuw_btwtarief in mogelijke_btwtarieven:
+                    producten[aanpassing]["btw"] = nieuw_btwtarief
+                    print(f"De btw van {aanpassing} is aangepast naar {producten[aanpassing]["btw"]}.")
+                else:
+                    print("Dit btw-tarief bestaat niet in België.")
+            if wat == "voorraad":
+                nieuwe_voorraad = int(input(f"Hoeveel extra stuks van {aanpassing}: "))
+                producten[aanpassing]["voorraad"] += nieuwe_voorraad
+                print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]["voorraad"]}.")
+    if optie == "3":
+        print("Geen probleem, fijne dag verder.")
+        break
+    else:
+        print("Er is een fout opgetreden probeer het nog eens.")
+
+antwoord: * **Fout 1 (Logica):** De variabele `mogelijke_btwtarieven` bevat floats (`0.06`, `0.21`), maar `input()` leest altijd een `str` (tekst) in. Daardoor mislukt de check `if nieuw_btwtarief in mogelijke_btwtarieven`.
+* **Oplossing:** Zet de invoer om naar een float: `nieuw_btwtarief = float(input(...))` en zorg dat de lijst ook strings of floats bevat die overeenkomen, of cast de waarden.
+
+
+* **Fout 2 (Syntax/Quotes):** Binnen de print-statements gebruik je dubbele aanhalingstekens (`"`) in een f-string die zelf ook dubbele aanhalingstekens gebruikt (bijv. `producten[aanpassing]["prijs"]`). Dit geeft een syntaxfout.
+* **Oplossing:** Gebruik enkele aanhalingstekens binnen de haken: `producten[aanpassing]['prijs']`.
+
+
+* **Fout 3 (Control flow / `else`):** De `else` hoort bij de laatste `if optie == "3":`, waardoor de foutmelding *altijd* verschijnt als je kiest voor optie 1 of 2 (omdat die `if` niet gelijk is aan `"3"`).
+* **Oplossing:** Vervang de `if optie == "3":` en `else` door `elif optie == "3":` en zet een `else` helemaal onderaan voor foute invoer (bijv. als iemand "4" intypt).
+
+
+2/12 prompt: wat is hier fout: producten[aanpassing]["voorraad"] += nieuwe_voorraad
+
+In deze Python-regel probeer je de voorraad van een product te verhogen. De code zelf is op zich syntactisch juist, maar er zijn **drie veelvoorkomende redenen** waarom dit een foutmelding kan geven:
+
+### 1. De sleutel (`aanpassing`) bestaat nog niet in de dictionary (`producten`)
+
+Als de variabele `aanpassing` (bijvoorbeeld de naam of ID van een product) nog niet als sleutel in de dictionary `producten` staat, crasht Python met een **`KeyError`**.
+
+* **Oplossing:** Controleer eerst of het product bestaat, of gebruik `.get()` / een `if`-check:
+```python
+if aanpassing in producten:
+    producten[aanpassing]["voorraad"] += nieuwe_voorraad
+else:
+    # Voeg het product eerst toe als het nog niet bestaat
+    producten[aanpassing] = {"voorraad": nieuwe_voorraad}
+
+```
+
+
+
+### 2. De sleutel `"voorraad"` bestaat nog niet binnen dat product
+
+Als het product wel in de dictionary staat, maar de binnenste dictionary heeft nog geen sleutel genaamd `"voorraad"`, krijg je eveneens een **`KeyError`**.
+
+* **Oplossing:** Geef een standaardwaarde op als de voorraad nog niet bestaat:
+```python
+# Als 'voorraad' nog niet bestaat, beginnen we bij 0
+huidige_voorraad = producten[aanpassing].get("voorraad", 0)
+producten[aanpassing]["voorraad"] = huidige_voorraad + nieuwe_voorraad
+
+```
+
+
+
+### 3. `nieuwe_voorraad` is een tekst (string) in plaats van een getal (integer)
+
+Als `nieuwe_voorraad` bijvoorbeeld uit een invoerveld (`input()`) komt, is het een `str` (tekst). Python kan een getal en een tekst niet zomaar bij elkaar optellen en geeft dan een **`TypeError`** (`unsupported operand type(s) for +=: 'int' and 'str'`).
+
+* **Oplossing:** Zet de invoer eerst om naar een geheel getal (`int`):
+```python
+nieuwe_voorraad = int(nieuwe_voorraad)
+producten[aanpassing]["voorraad"] += nieuwe_voorraad
+
+```
+
+
+
+---
+
+Welke specifieke foutmelding krijg je in je terminal of console? Als je die deelt, kunnen we je direct de exacte oplossing geven!
+
 30/11 prompt:
 producten["appel"] = {"prijs": 0.50, "btw": 0.06, "voorraad": 60} hoe doe je dit met variabelen bij prijs btw en voorraad
 
-Als je de waarden (prijs, btw en voorraad) eerst in losse variabelen wilt opslaan en die vervolgens wilt gebruiken om het product toe te voegen, dan doe je dat op de volgende manier:
+antwoord: Als je de waarden (prijs, btw en voorraad) eerst in losse variabelen wilt opslaan en die vervolgens wilt gebruiken om het product toe te voegen, dan doe je dat op de volgende manier:
 
 ```python
 # 1. Sla de gegevens op in variabelen
@@ -84,7 +261,7 @@ for product in producten:
 }
 
 
-# Haal de waarden op en sla ze op in losse variabelen
+antwoord: # Haal de waarden op en sla ze op in losse variabelen
 #prijs = producten[keuze]["prijs"]
 #btw = producten[keuze]["btw"]
 #voorraad = producten[keuze]["voorraad"]
