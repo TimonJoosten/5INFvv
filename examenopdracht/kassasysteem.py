@@ -108,6 +108,16 @@ while True:
          aanpassing = input("Welk product wil je aanpassen: ").lower()
          if aanpassing in producten:
             wat = input("Wat wil je aanpassen (prijs, btw, voorraad): ").lower()
+            if wat == "prijs":
+                nieuwe_prijs = input(f"Wat is de nieuwe prijs van {aanpassing}: ")
+            if wat == "btw":
+                nieuw_btwtarief = input(f"Wat is het nieuwe btw-tarief van {aanpassing}: ")
+            if wat == "voorraad":
+                nieuwe_voorraad = input(f"Hoeveel extra stuks van {aanpassing}: ")
+                producten[aanpassing]["voorraad"] += nieuwe_voorraad
+                print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]["voorraad"]}")
+
+
 
     else:
         print("Geen probleem, fijne dag verder.")
