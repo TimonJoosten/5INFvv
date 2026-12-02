@@ -1,3 +1,42 @@
+2/12 prompt: voeg 15 extra producten toe: producten = {
+    "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
+    "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
+    "schrift":      {"prijs": 1.65,  "btw": 0.21, "voorraad": 40},
+    "balpen":       {"prijs": 0.95,  "btw": 0.21, "voorraad": 100},
+    "rekenmachine": {"prijs": 14.90, "btw": 0.21, "voorraad": 5},
+}
+
+antwoord: Hier is de bijgewerkte `producten`-dictionary waarin de gevraagde 15 extra producten zijn toegevoegd (samen met de 5 bestaande producten, zodat je nu een mooi assortiment van 20 producten hebt met realistische Belgische prijzen, btw-tarieven en voorraden):
+
+```python
+producten = {
+    # Bestaande producten
+    "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
+    "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
+    "schrift":      {"prijs": 1.65,  "btw": 0.21, "voorraad": 40},
+    "balpen":       {"prijs": 0.95,  "btw": 0.21, "voorraad": 100},
+    "rekenmachine": {"prijs": 14.90, "btw": 0.21, "voorraad": 5},
+    
+    # 15 extra producten
+    "cola":         {"prijs": 2.20,  "btw": 0.21, "voorraad": 45},
+    "chips":        {"prijs": 1.80,  "btw": 0.21, "voorraad": 25},
+    "appel":        {"prijs": 0.75,  "btw": 0.06, "voorraad": 60},
+    "banaan":       {"prijs": 0.85,  "btw": 0.06, "voorraad": 50},
+    "koffie":       {"prijs": 2.00,  "btw": 0.21, "voorraad": 35},
+    "thee":         {"prijs": 1.90,  "btw": 0.21, "voorraad": 30},
+    "koek":         {"prijs": 1.25,  "btw": 0.21, "voorraad": 40},
+    "potlood":      {"prijs": 0.60,  "btw": 0.21, "voorraad": 80},
+    "gom":          {"prijs": 0.50,  "btw": 0.21, "voorraad": 65},
+    "lijst":        {"prijs": 3.50,  "btw": 0.21, "voorraad": 15},
+    "marker":       {"prijs": 2.10,  "btw": 0.21, "voorraad": 50},
+    "snoep":        {"prijs": 1.00,  "btw": 0.21, "voorraad": 90},
+    "kaasbroodje":  {"prijs": 3.10,  "btw": 0.06, "voorraad": 20},
+    "chocomelk":    {"prijs": 1.95,  "btw": 0.06, "voorraad": 40},
+    "map":          {"prijs": 2.45,  "btw": 0.21, "voorraad": 25}
+}
+
+```
+
 2/12 prompt: wat is er hier mis: wachtwoord = input("Geef het wachtwoord in om in het systeem van de winkel te komen.")
 
 if wachtwoord == "AnderlechtisbeterdanGenk":
