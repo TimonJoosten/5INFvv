@@ -65,8 +65,8 @@ totaal_exclusief = 0
 
 for product in winkelmandje:  # Loopt door alle producten in het winkelmandje
     aantal = winkelmandje[product]  # aantal gekochte producten 
-    prijs = producten[product]["prijs"]  # prijs per stuk 
-    btw = producten[product]["btw"]  # btw-percentage
+    prijs = producten[product]['prijs']  # prijs per stuk 
+    btw = producten[product]['btw']  # btw-percentage
 
     exclusief_btw = aantal * prijs #berekent bedrag van product zonder de btw
     

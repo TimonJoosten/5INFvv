@@ -1,3 +1,77 @@
+2/12 prompt: hoe geef ik hier een nieuwe kans om het wachtwoord in te vullen als het fout is (geef de aanpaasingen in een korte tekst om in mijn logboek te zetten: 
+wachtwoord = input("Geef het wachtwoord in om in het systeem van de winkel te komen: ")
+
+if wachtwoord == "AnderlechtisbeterdanGenk":
+    for product in producten:
+        controleer_voorraad(product, producten) #alle producten aanroepen met minder of gelijk als 5 stuks op voorraad
+    while True:
+        print("Optie 1: Voeg een extra product toe")
+        print("Optie 2: Pas een product aan")
+        print("Optie 3: Afsluiten")
+        mogelijke_btwtarieven = [0.06, 0.21]
+        optie = input("Welke optie wil je (1/2/3): ")
+        if optie == "1":
+            welk_product = input("Welk product zou je willen toevoegen: ").lower()
+            if welk_product in producten:
+                print("Dit product staat al in het systeem.")
+            else:
+                prijs = float(input("Aan welke prijs per stuk zou je dit willen verkopen: "))
+                btw = float(input("Welk btw-tarief heeft dit product: "))
+                voorraad = float(input("Welke voorraad is hier van ingeslaan: "))
+                producten[welk_product]= {
+                "prijs": prijs, 
+                "btw": btw, 
+                "voorraad": voorraad
+                }
+                print(f"Dit is de nieuwe productenlijst: {producten}")
+        if optie == "2":
+            aanpassing = input("Welk product wil je aanpassen: ").lower()
+            if aanpassing in producten:
+                wat = input("Wat wil je aanpassen (prijs, btw, voorraad): ").lower()
+                if wat == "prijs":
+                    nieuwe_prijs = input(f"Wat is de nieuwe prijs van {aanpassing}: ")
+                    producten[aanpassing]['prijs'] = nieuwe_prijs
+                    print(f"De prijs van {aanpassing} is aangepast naar {producten[aanpassing]['prijs']}.")
+                elif wat == "btw":
+                    nieuw_btwtarief = float(input(f"Wat is het nieuwe btw-tarief van {aanpassing}: "))
+                    if nieuw_btwtarief in mogelijke_btwtarieven:
+                        producten[aanpassing]['btw'] = nieuw_btwtarief
+                        print(f"De btw van {aanpassing} is aangepast naar {producten[aanpassing]['btw']}.")
+                    else:
+                        print("Dit btw-tarief bestaat niet in België.")
+                elif wat == "voorraad":
+                    nieuwe_voorraad = int(input(f"Hoeveel extra stuks van {aanpassing}: "))
+                    producten[aanpassing]['voorraad'] += nieuwe_voorraad
+                    print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]['voorraad']}.")
+                else:
+                    print("Fout opgetreden")
+            else:
+                print("Dit product hebben wij niet.")
+        elif optie == "3":
+            print("Geen probleem, fijne dag verder.")
+            break
+        else:
+            print("Er is een fout opgetreden probeer het nog eens.")
+else:
+    print("Dit is niet het juiste wachtwoord.")
+
+antwoord: Hier zijn de aanpassingen die je in je logboek kunt zetten om de wachtwoordcontrole te herhalen tot de gebruiker het juiste wachtwoord invoert:
+
+* **Aanpassing (While-lus toevoegen):** Vervang de enkelvoudige `if wachtwoord == ...` en de `else` door een `while True`-lus.
+* **Hoe te veranderen:** Vraag het wachtwoord *binnen* de lus en gebruik een `break`-commando zodra het wachtwoord correct is. Als het fout is, toon je een foutmelding en vraagt de lus automatisch opnieuw om input.
+
+**Voorbeeld van de code-aanpassing:**
+
+```python
+while True:
+    wachtwoord = input("Geef het wachtwoord in om in het systeem van de winkel te komen: ")
+    if wachtwoord == "AnderlechtisbeterdanGenk":
+        break  # Verlaat de wachtwoord-lus en ga door naar het programma
+    else:
+        print("Dit is niet het juiste wachtwoord. Probeer het opnieuw.")
+
+```
+
 2/12 prompt: voeg 15 extra producten toe: producten = {
     "broodje":      {"prijs": 2.80,  "btw": 0.06, "voorraad": 30},
     "water":        {"prijs": 1.10,  "btw": 0.06, "voorraad": 50},
