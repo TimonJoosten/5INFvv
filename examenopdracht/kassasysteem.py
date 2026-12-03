@@ -41,7 +41,7 @@ while True:  # blijft vragen wat je wilt kopen tot je stop zegt
     if keuze == "stop":
             break
     if keuze in producten:
-        aantal = int(input(f"Hoeveel '{keuze}' wil je kopen? "))
+        aantal = int(input(f"Hoeveel '{keuze}' wil je kopen? ")) #nog iets aanpassen zodat hij een foutmelding geeft als er geen getal ingevoerd word
         if aantal <= 0:
             print("Er is een fout opgetreden")
         elif aantal > producten[keuze]["voorraad"]:
@@ -106,7 +106,7 @@ while True:
 while True:
     for product in producten:
             controleer_voorraad(product, producten) #alle producten aanroepen met minder of gelijk als 5 stuks op voorraad
-    print("Optie 1: Voeg een extra product toe")
+    print("Optie 1: Voeg een extra product toe") #moet ik nog extra optie toevoegen (welke dan)
     print("Optie 2: Pas een product aan")
     print("Optie 3: Afsluiten")
     mogelijke_btwtarieven = [0.06, 0.21]
