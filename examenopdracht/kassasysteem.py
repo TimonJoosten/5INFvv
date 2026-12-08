@@ -21,38 +21,43 @@ producten = {
     "map":          {"prijs": 2.45,  "btw": 0.21, "voorraad": 25}
 }
 
-mogelijke_btwtarieven = [0.06, 0.12, 0.21]
+mogelijke_btwtarieven = [0.06, 0.21]
 
 # variabelen klaarzetten voor het dagrapport
 dag_omzet = 0
 dag_btw = 0
 dag_verkocht = {}
 
-#print(f"Product: {gekozen_product} | Prijs: €{prijs} | BTW: {btw*100}% | Voorraad: {voorraad}")
 def controleer_voorraad(product, producten):
-        if producten[product]["voorraad"] <= 5:
+        if producten[product]["voorraad"] <= 5: # door de functie gaat die alle producten hun voorraden af, later wordt die aangeroepen en zegt hij welke er 5 of minder op voorraad hebben
             print(f"Let op, van de stock van {product} zijn er nog maar {producten[product]['voorraad']} stuks over.")
 
 def voeg_product_toe(producten):
-    welk_product = input("Welk product zou je willen toevoegen: ").lower()
-    if welk_product in producten:
+    welk_product = input("Welk product zou je willen toevoegen: ").lower() # vragen welk product
+    if welk_product in producten: #geeft een melding dat het product al in het systeem staat
         print("Dit product staat al in het systeem.")
-    else:
+    else: #als dat product er nog niet in staat
         try:
-            prijs = float(input("Aan welke prijs per stuk zou je dit willen verkopen: "))
+            prijs = float(input("Aan welke prijs per stuk zou je dit willen verkopen: ")) # gaat bij alle inputs na of het wel een komma-of geheel getal is
             btw = float(input("Welk btw-tarief heeft dit product: "))
             voorraad = int(input("Welke voorraad is hier van ingeslagen: "))
         except ValueError:
             print("Fout: Geef een geldig getal in.")
             return
         if btw in mogelijke_btwtarieven:
-            prijs = round(prijs, 2)
-            producten[welk_product] = {
-                "prijs": prijs, 
-                "btw": btw, 
-                "voorraad": voorraad
-        }
-            print(f"Dit is de nieuwe productenlijst: {producten}")
+            if prijs <= 0:
+                print("Prijs moet hoger dan 0 zijn.")
+            else:
+                prijs = round(prijs, 2)
+                if voorraad < 0:
+                    print("Dit getal (voorraad) mag niet negatief zijn.")
+                else:
+                    producten[welk_product] = {
+                        "prijs": prijs, 
+                        "btw": btw, 
+                        "voorraad": voorraad
+                }
+                    print(f"Dit is de nieuwe productenlijst: {producten}")
         else:
             print("Geef een geldig btw-tarief in.")
             return
@@ -67,12 +72,15 @@ def pas_product_aan(producten):
             except ValueError:
                 print("Fout: Geef een geldig getal in.")
                 return
-            nieuwe_prijs = round(nieuwe_prijs,2)
-            producten[aanpassing]['prijs'] = nieuwe_prijs
-            print(f"De prijs van {aanpassing} is aangepast naar {producten[aanpassing]['prijs']}.")
+            if nieuwe_prijs <= 0:
+                print("Prijs moet hoger dan 0 zijn.")
+            else:
+                nieuwe_prijs = round(nieuwe_prijs,2)
+                producten[aanpassing]['prijs'] = nieuwe_prijs
+                print(f"De prijs van {aanpassing} is aangepast naar {producten[aanpassing]['prijs']}.")
         elif wat == "btw":
             try:
-                nieuw_btwtarief = float(input(f"Wat is het nieuwe btw-tarief van {aanpassing} (kies tussen 0.06 en 0.12 en 0.21): "))
+                nieuw_btwtarief = float(input(f"Wat is het nieuwe btw-tarief van {aanpassing}: "))
             except ValueError:
                 print("Fout: Geef een geldig getal in.")
                 return
@@ -82,13 +90,34 @@ def pas_product_aan(producten):
             else:
                 print("Dit btw-tarief bestaat niet in België.")
         elif wat == "voorraad":
-            try:
-                nieuwe_voorraad = int(input(f"Hoeveel stuks wil je toevoegen of instellen voor {aanpassing}: "))
-            except ValueError:
-                print("Fout: Geef een geldig getal in.")
-                return
-            producten[aanpassing]['voorraad'] += nieuwe_voorraad
-            print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]['voorraad']}.")
+            meer_of_minder = input("Wil je de voorraad verminderen of vermeerderen: ").lower()
+            if meer_of_minder == "vermeerderen":
+                try:
+                    nieuwe_voorraad = int(input(f"Hoeveel stuks wil je toevoegen voor {aanpassing}: "))
+                except ValueError:
+                    print("Fout: Geef een geldig getal in.")
+                    return
+                if nieuwe_voorraad < 0:
+                                    print("Dit mag niet negatief zijn.")
+                else:
+                    producten[aanpassing]['voorraad'] += nieuwe_voorraad
+                    print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]['voorraad']}.")
+            elif meer_of_minder == "verminderen":
+                try:
+                    nieuwe_voorraad = int(input(f"Hoeveel stuks wil je verminderen voor {aanpassing}: "))
+                except ValueError:
+                    print("Fout: Geef een geldig getal in.")
+                    return
+                if nieuwe_voorraad < 0:
+                    print("Dit mag niet negatief zijn.")
+                else:
+                    if producten[aanpassing]['voorraad'] - nieuwe_voorraad < 0:
+                        print("Dit kan niet, negatieve voorraad is niet mogelijk.")
+                    else:
+                        producten[aanpassing]['voorraad'] -= nieuwe_voorraad
+                        print(f"Dit is de nieuwe voorraad van {aanpassing}: {producten[aanpassing]['voorraad']}.")
+            else:
+                print("Dit is niet één van de keuzes.")
         else:
             print("Fout opgetreden")
     else:
@@ -144,25 +173,45 @@ while True:
         aantal = winkelmandje[product]  # aantal gekochte producten 
         prijs = producten[product]['prijs']  # prijs per stuk 
         btw = producten[product]['btw']  # btw-percentage
+        
+        subtotaal = aantal * prijs #berekent bedrag van product zonder de btw
+        totaal_exclusief += subtotaal # tel het subtotaal van dit product op bij het totaal exclusief btw
+        
+        print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{subtotaal:.2f}") #wat op het kassaticket komt
+    
 
-        exclusief_btw = aantal * prijs #berekent bedrag van product zonder de btw
-        
-        if exclusief_btw >= 25: # als het bedrag hoger is dan 25 dan doet het 10% van het bedrag er af
-                exclusief_btw = exclusief_btw * 0.9
-                print("Korting 10%")
-        
-        totaal_exclusief += exclusief_btw # tel het subtotaal van dit product op bij het totaal exclusief btw
-        
-        if btw == 0.06:  # Controleert of het product 6% btw heeft
-            btw_6 += exclusief_btw * btw  # Berekent en telt de btw van 6% op
+    korting = 1
+    if totaal_exclusief >= 25:  # als het bedrag hoger is dan 25 of gelijk aan dan doet het 10% van het bedrag er af
+        korting = 0.9
+        totaal_exclusief *= korting
+        print("Korting 10%")
+        for product in winkelmandje:
+            aantal = winkelmandje[product]  # aantal gekochte producten 
+            prijs = producten[product]['prijs']  # prijs per stuk 
+            btw = producten[product]['btw']  # btw-percentage
+            subtotaal_met_korting = winkelmandje[product] * producten[product]['prijs'] * korting
+            if btw == 0.06:  # Controleert of het product 6% btw heeft
+                btw_6 += subtotaal_met_korting * btw  # Berekent en telt de btw van 6% op
 
-        else:
-            btw_21 += exclusief_btw * btw
-        
-        print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{exclusief_btw:.2f}") #wat op het kassaticket komt
+            else:
+                btw_21 += subtotaal_met_korting * btw
 
+    if totaal_exclusief < 25:
+        for product in winkelmandje:
+            aantal = winkelmandje[product]  # aantal gekochte producten 
+            prijs = producten[product]['prijs']  # prijs per stuk 
+            btw = producten[product]['btw']  # btw-percentage
+            if btw == 0.06:  # Controleert of het product 6% btw heeft
+                btw_6 += subtotaal * btw  # Berekent en telt de btw van 6% op
+
+            else:
+                btw_21 += subtotaal * btw
+
+                
 
     inclusief_btw = totaal_exclusief + btw_6 + btw_21
+    
+    
     dag_btw += btw_6 # ik voeg de waardes van deze klanten toe voor het dagrapport
     dag_btw += btw_21
     dag_omzet += inclusief_btw
@@ -197,31 +246,42 @@ while True:
 if wachtwoord == "AnderlechtisbeterdanGenk":
     while True:
         for product in producten:
-                controleer_voorraad(product, producten) #alle producten aanroepen met minder of gelijk als 5 stuks op voorraad
+            controleer_voorraad(product, producten) #alle producten aanroepen met minder of gelijk als 5 stuks op voorraad
+
         print("Optie 1: Voeg een extra product toe")
         print("Optie 2: Pas een product aan")
         print("Optie 3: Verwijder een product")
         print("Optie 4: Geef dagrapport")
         print("Optie 5: Afsluiten")
+
         optie = input("Welke optie wil je (1/2/3/4/5): ")
+
         if optie == "1":
             voeg_product_toe(producten)
+
         elif optie == "2":
             pas_product_aan(producten)
+
         elif optie == "3":
-            verwijderd_product = input("Welk product wil je verwijderen: ").lower()
+            verwijderd_product = input(
+                "Welk product wil je verwijderen: "
+            ).lower()
+
             if verwijderd_product in producten:
                 del producten[verwijderd_product]
                 print(f"{verwijderd_product} is verwijderd uit de productenlijst.")
             else:
                 print("Dit product staat niet in de productenlijst.")
+
         elif optie == "4":
             dagrapport()
+
         elif optie == "5":
             print("Geen probleem, fijne dag verder.")
             break
+
         else:
-            print("Er is een fout opgetreden probeer het nog eens.")
+            print("Er is een fout opgetreden. Probeer het nog eens.")
 
 
 
