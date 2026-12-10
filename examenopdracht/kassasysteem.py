@@ -29,10 +29,16 @@ dag_btw = 0
 dag_verkocht = {}
 
 def controleer_voorraad(product, producten):
+        """
+    Controleert hoeveel stuks van een product nog in voorraad zijn.
+        """
         if producten[product]["voorraad"] <= 5: # door de functie gaat die alle producten hun voorraden af, later wordt die aangeroepen en zegt hij welke er 5 of minder op voorraad hebben
             print(f"Let op, van de stock van {product} zijn er nog maar {producten[product]['voorraad']} stuks over.")
 
 def voeg_product_toe(producten):
+    """
+    Zorgt ervoor dat je een product kan toevoegen in de productenlijst.
+    """
     welk_product = input("Welk product zou je willen toevoegen: ").lower() # vragen welk product
     if welk_product in producten: #geeft een melding dat het product al in het systeem staat
         print("Dit product staat al in het systeem.")
@@ -43,7 +49,7 @@ def voeg_product_toe(producten):
             voorraad = int(input("Welke voorraad is hier van ingeslagen: "))
         except ValueError:
             print("Fout: Geef een geldig getal in.")
-            return
+            return # geeft waarde terug en beïndigt de functie
         if btw in mogelijke_btwtarieven:
             if prijs <= 0:
                 print("Prijs moet hoger dan 0 zijn.")
@@ -60,9 +66,12 @@ def voeg_product_toe(producten):
                     print(f"Dit is de nieuwe productenlijst: {producten}") 
         else:
             print("Geef een geldig btw-tarief in.") # als het ingegeven btw-tarief niet in de btw-tarieven van de lijst bovenaan staan
-            return
+            return # geeft waarde terug en beïndigt de functie
        
-def pas_product_aan(producten):
+def pas_product_aan(producten): # producten geeft gegevens door die hiervoor nodig (productenlijst)
+    """
+    Zorgt ervoor dat je een product kan aanpassen in de productenlijst.
+    """
     aanpassing = input("Welk product wil je aanpassen: ").lower() # variabele aanmaken van welk product verandert moet worden
     if aanpassing in producten: # kijkt of het gekozen product om aan te passen wel in het systeem zit
         wat = input("Wat wil je aanpassen (prijs, btw, voorraad): ").lower() 
@@ -71,7 +80,7 @@ def pas_product_aan(producten):
                 nieuwe_prijs = float(input(f"Wat is de nieuwe prijs van {aanpassing}: "))
             except ValueError:
                 print("Fout: Geef een geldig getal in.") # kijkt of het ingegeven getal wel een getal is, anders print die dat er een foutmelding is
-                return
+                return # geeft waarde terug en beïndigt de functie
             if nieuwe_prijs <= 0:
                 print("Prijs moet hoger dan 0 zijn.")
             elif nieuwe_prijs == producten[aanpassing]['prijs']: # kijkt of nieuw ingegeven prijs verschilt van oorspronkelijke prijs
@@ -98,7 +107,7 @@ def pas_product_aan(producten):
                     nieuwe_voorraad = int(input(f"Hoeveel stuks wil je toevoegen voor {aanpassing}: ")) 
                 except ValueError: # kijkt na of de input wel echt een getal is
                     print("Fout: Geef een geldig getal in.")
-                    return
+                    return # geeft waarde terug en beïndigt de functie
                 if nieuwe_voorraad < 0: # controleert of input als het een correct getal is of het dan ook wel positief is
                     print("Dit mag niet negatief zijn.")
                 else:
@@ -109,7 +118,7 @@ def pas_product_aan(producten):
                     nieuwe_voorraad = int(input(f"Hoeveel stuks wil je verminderen voor {aanpassing}: "))
                 except ValueError: # kijkt of de input wel een correct getal is
                     print("Fout: Geef een geldig getal in.")
-                    return
+                    return # geeft waarde terug en beïndigt de functie
                 if nieuwe_voorraad < 0: # controleert of het ingegeven getal wel positief is
                     print("Dit mag niet negatief zijn.")
                 else:
@@ -125,16 +134,20 @@ def pas_product_aan(producten):
     else:
         print("Dit product hebben wij niet.") # gebruiker geeft product in dat niet in het systeem staat
 
-def dagrapport():
+def dagrapport(): # aangepast van logboek, ik heb er een functie van gemaakt
+    """
+    Zorgt ervoor dat je een dagrapport kan maken.
+    """
     if len(dag_verkocht) == 0: # dag_verkocht is de dictionary van alles dat verkocht is op een dag dus als daar niks in staat is er niks gekocht, len kijkt hoeveel sleutels er in de dictionary zitten
+    # aangepast van logboek, apart bovenaan gezet en melding gegeven dat als er niks gekocht is er ook geen gevuld dagrapport is
         print("Er is nog niets verkocht dus er is nog geen gevuld dagrapport.")
     else:
         print("--- DAGRAPPORT ---")
         print(f"Totale omzet: €{dag_omzet:.2f}") # variabele dag_omzet wordt telkens gevuld wanneer er iets gekocht wordt en wordt hier afgerond op 2 getallen na de komma
         print(f"Totale btw:   €{dag_btw:.2f}") # variabele dag_btw wordt telkens gevuld wanneer er iets gekocht wordt met de btw en wordt hier afgerond op 2 getallen na de komma
-        best_product = max(dag_verkocht, key=dag_verkocht.get) # .get geefft standaardwaarde terug als key niet bestaat # max houdt hoogste element bij
+        best_product = max(dag_verkocht, key=dag_verkocht.get) # .get geeft standaardwaarde terug als key niet bestaat # max houdt hoogste element bij
         # voor elke sleutel product wordt dag_verkocht.get(product) in het systeem aangeroepen, dat haalt het verkochte aantal van het product op
-        # eerste dag_verkocht bepaalt uit welke items gekozen wordt, key=dag_verkocht.get bepaalt op basis waarvan de items vergeleken worden
+        # eerste dag_verkocht binnen de haakjes bepaalt uit welke items gekozen wordt, key=dag_verkocht.get bepaalt op basis waarvan de items vergeleken worden
         best_aantal = dag_verkocht[best_product] # kijkt in de dictionary van dag_verkocht waar hij naar het best_product kijkt en daar haalt hij het aantal uit
         print(f"Best verkochte product: {best_product}, ({best_aantal} stuks)")
         print("------------------")
@@ -156,7 +169,7 @@ while True:
                 print("Er is een fout opgetreden")
             elif aantal > producten[keuze]["voorraad"]: # controleert of het gekozen aantal niet groter is dan de voorraad, als dat wel zo is geeft hij een melding en wordt het niet in het winkelmandje gezet
                 print(f"Fout: er zijn nog maar {producten[keuze]['voorraad']} op voorraad.")
-            else:  #als het aantal groter is dan 0 en er voldoende voorraad is
+            else:  # als het aantal groter is dan 0 en er voldoende voorraad is
                 producten[keuze]["voorraad"] -= aantal  # doet het gekochte aantal af van de voorraad
 
                 if keuze in winkelmandje:  # als het product al in het winkelmandje zit
@@ -183,37 +196,17 @@ while True:
         
         print(f"{product} | {aantal} x €{prijs:.2f} | Subtotaal: €{subtotaal:.2f}") # wat op het kassaticket komt per gekocht product
     
+        if btw == 0.06:  # Controleert of het product 6% btw heeft
+            btw_6 += subtotaal * btw  # berekent en telt de btw van 6% op, dit bedrag wordt bijgeteld bij de variabele
 
-    korting = 1 # als het totale bedrag kleiner is dan 25 wordt er gewoon maal 1 gedaan (maakt dus geen verschil)
-    if totaal_exclusief >= 25:  # als het bedrag hoger is dan 25 of gelijk aan dan doet het 10% van het bedrag er af
-        korting = 0.9 # wordt maal gedaan als het bedrag wel hoger is dan 25, dan is de korting er bij ingerekent
-        totaal_exclusief *= korting # korting op het totale bedrag, wordt later zo met korting op het kassaticket geprint
-        print("Korting 10%")
-        for product in winkelmandje:
-            aantal = winkelmandje[product]  # aantal per gekocht ptoduct
-            prijs = producten[product]['prijs']  # prijs per product
-            btw = producten[product]['btw']  # btw-percentage per product
-            subtotaal_met_korting = winkelmandje[product] * producten[product]['prijs'] * korting # berekent van alle producten het subtotaal met de korting, daar wordt later de btw op berekent
-            if btw == 0.06:  # Controleert of het product 6% btw heeft
-                btw_6 += subtotaal_met_korting * btw  # berekent en telt de btw van 6% op, dat bedrag van btw wordt aan de variabele bij geteld
-
-            else:
-                btw_21 += subtotaal_met_korting * btw # berekent en telt de btw van 21% op, dat bedrag van btw wordt aan de variabele bij geteld
-
-    if totaal_exclusief < 25: # zonder korting, als het bedrag minder dan 25 euro is
-        for product in winkelmandje:
-            aantal = winkelmandje[product]  # aantal per gekocht product
-            prijs = producten[product]['prijs']  # prijs per gekocht product
-            btw = producten[product]['btw']  # btw-percentage
-            if btw == 0.06:  # Controleert of het product 6% btw heeft
-                btw_6 += subtotaal * btw  # berekent en telt de btw van 6% op, dit bedrag wordt bijgeteld bij de variabele
-
-            else:
-                btw_21 += subtotaal * btw # berekent en telt de btw van 21% op, dit bedrag wordt bijgeteld bij de variabele
-
+        else:
+            btw_21 += subtotaal * btw # berekent en telt de btw van 21% op, dit bedrag wordt bijgeteld bij de variabele
                 
-
     inclusief_btw = totaal_exclusief + btw_6 + btw_21 # het totale eindbedrag
+
+    if inclusief_btw >= 25: # vanaf totaal inclusief van 25 euro 10 procent korting
+        inclusief_btw = inclusief_btw * 0.9 # bedrag inclusief btw wordt aangepast
+        print("10% korting op bedrag inclusief btw")
     
     
     dag_btw += btw_6 # de btw wordt bij het btw-bedrag van de totale dag bij geteld (voor dagrapport)

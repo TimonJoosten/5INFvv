@@ -1,3 +1,46 @@
+9/12 prompt: leg in stappen uit wat hier gebeurt: best_product = max(dag_verkocht, key=dag_verkocht.get)
+
+antwoord: Hier is stap voor stap wat Python uitvoert bij deze regel:
+
+```python
+best_product = max(dag_verkocht, key=dag_verkocht.get)
+
+```
+
+### 1. Python pakt de sleutels van `dag_verkocht`
+
+Als je `max()` op een dictionary loslaat zonder `.items()`, kijkt Python standaard naar de **sleutels** (hier de productnamen). Die vormen de reeks waaruit `max()` één element kiest.
+
+### 2. `key=dag_verkocht.get` bepaalt hoe er vergeleken wordt
+
+Normaal zou `max()` sleutels op alfabetische of numerieke volgorde vergelijken. Met `key=...` geef je een functie mee die voor elk product een "score" teruggeeft waarmee `max()` vergelijkt.
+
+* `dag_verkocht.get` is een **methode-object** (de functie zelf wordt doorgegeven, niet het resultaat van een aanroep — daarom staan er geen haakjes achter `get`).
+* Voor elke sleutel `product` roept Python intern `dag_verkocht.get(product)` aan. Dat haalt het bijbehorende verkochte aantal op.
+
+### 3. `max()` houdt de hoogste score bij
+
+Python loopt door alle producten heen en vergelijkt steeds de opgehaalde aantallen:
+
+* Het eerste product wordt voorlopig als winnaar genomen.
+* Bij elk volgend product vergelijkt Python het nieuwe aantal met het hoogste aantal tot nu toe.
+* Is het nieuwe aantal **groter**, dan wordt dat product de nieuwe voorlopige winnaar.
+
+### 4. De winnende sleutel gaat naar `best_product`
+
+Belangrijk detail: `key=...` bepaalt **waarmee** `max()` vergelijkt, maar `max()` geeft nog steeds het **oorspronkelijke element uit de eerste invoer** terug — dus de **productnaam** (sleutel), niet het verkochte aantal. Die naam wordt opgeslagen in `best_product`.
+
+---
+
+### Klein voorbeeld met getallen erbij
+
+Stel `dag_verkocht = {"appel": 12, "banaan": 25, "kers": 19}`:
+
+1. `"appel"` → `get("appel")` geeft `12` → voorlopige winnaar: `"appel"` (`12`).
+2. `"banaan"` → `get("banaan")` geeft `25` (`25` is groter dan `12`) → nieuwe winnaar: `"banaan"` (`25`).
+3. `"kers"` → `get("kers")` geeft `19` (`19` is niet groter dan `25`) → `"banaan"` blijft winnen.
+4. Resultaat: `best_product` wordt `"banaan"`.
+
 8/12 prompt: waarom werkt dit niet, geef de meest eenvoudige oplossing:   btw_6 = 0
     btw_21 = 0
     totaal_exclusief = 0
