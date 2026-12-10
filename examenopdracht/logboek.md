@@ -1,3 +1,75 @@
+10/12 prompt: hoe zorg ik ervoor als er meerdere producten zijn die evenveel zijn en allemaal daarmee het hoogste zijn dat er meerdere uitkomen: best_product = max(dag_verkocht, key=dag_verkocht.get)
+
+
+antwoord: Je gebruikt nu `max()`, maar die geeft slechts één product terug, ook als meerdere producten evenveel verkocht zijn.
+
+Je kunt dit oplossen met `max()` en een lijstbegrip.
+
+### Oplossing
+
+python
+
+```python
+hoogste_aantal = max(dag_verkocht.values())
+
+best_producten = [
+    product for product, aantal in dag_verkocht.items()
+    if aantal == hoogste_aantal
+]
+```
+
+### Hoe werkt dit?
+
+Stel dat je dictionary er zo uitziet:
+
+python
+
+```python
+dag_verkocht = {
+    "broodje": 10,
+    "water": 5,
+    "cola": 10,
+    "appel": 3,
+    "chips": 10
+}
+```
+
+1. `max(dag_verkocht.values())` zoekt het hoogste aantal verkochte producten. Dat is 10.
+2. `.items()` bekijkt alle producten en hun aantallen.
+3. `if aantal == hoogste_aantal` selecteert alle producten die 10 keer verkocht zijn.
+
+Resultaat:
+
+python
+
+```python
+['broodje', 'cola', 'chips']
+```
+
+### Wil je ze ook allemaal afdrukken?
+
+python
+
+```python
+print("Best verkochte producten:")
+
+for product in best_producten:
+    print(product)
+```
+
+Resultaat:
+
+text
+
+```text
+Best verkochte producten:
+broodje
+cola
+chips
+```
+
+Belangrijk: `max()` zoekt het hoogste aantal, terwijl je lijstbegrip alle producten zoekt die dat hoogste aantal hebben. 😊
+
 9/12 prompt: leg in stappen uit wat hier gebeurt: best_product = max(dag_verkocht, key=dag_verkocht.get)
 
 antwoord: Hier is stap voor stap wat Python uitvoert bij deze regel:

@@ -145,12 +145,19 @@ def dagrapport(): # aangepast van logboek, ik heb er een functie van gemaakt
         print("--- DAGRAPPORT ---")
         print(f"Totale omzet: €{dag_omzet:.2f}") # variabele dag_omzet wordt telkens gevuld wanneer er iets gekocht wordt en wordt hier afgerond op 2 getallen na de komma
         print(f"Totale btw:   €{dag_btw:.2f}") # variabele dag_btw wordt telkens gevuld wanneer er iets gekocht wordt met de btw en wordt hier afgerond op 2 getallen na de komma
-        best_product = max(dag_verkocht, key=dag_verkocht.get) # .get geeft standaardwaarde terug als key niet bestaat # max houdt hoogste element bij
-        # voor elke sleutel product wordt dag_verkocht.get(product) in het systeem aangeroepen, dat haalt het verkochte aantal van het product op
-        # eerste dag_verkocht binnen de haakjes bepaalt uit welke items gekozen wordt, key=dag_verkocht.get bepaalt op basis waarvan de items vergeleken worden
-        best_aantal = dag_verkocht[best_product] # kijkt in de dictionary van dag_verkocht waar hij naar het best_product kijkt en daar haalt hij het aantal uit
-        print(f"Best verkochte product: {best_product}, ({best_aantal} stuks)")
-        print("------------------")
+
+    # aangepast van logboek    
+    hoogste_aantal = 0 # variabele om telkens te vullen
+    for product in dag_verkocht: # gaat alle items in dag_verkocht na
+        if dag_verkocht[product] > hoogste_aantal: # als het aantal hoger is dan het voorlopig hoogste wordt het de nieuwe hoogste
+            hoogste_aantal = dag_verkocht[product]
+    best_product = []
+    for product in dag_verkocht: # gaat alle producten na in dag_verkocht
+        if dag_verkocht[product] == hoogste_aantal: # als er producten zijn met hetzelfde aantal als de hoogste dan worden die ook toegevoegd
+            best_product.append(product) # voegt product toe aan best_product, in deze stap wordt ook als er maar 1 hoogste is dat product toegevoegd aan de lijst 
+    
+    print(f"Best verkochte product: {best_product})")
+    print("------------------")
 
 while True:
     winkelmandje = {}
